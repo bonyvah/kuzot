@@ -11,6 +11,7 @@ import { CompetitorPagesPage } from "./pages/CompetitorPagesPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { OrganizationPage } from "./pages/OrganizationPage";
+import { PricingPage } from "./pages/PricingPage";
 import { SignInPage } from "./pages/SignInPage";
 import { SignUpPage } from "./pages/SignUpPage";
 import { WorkspaceCompetitors, WorkspaceInsights, WorkspaceLayout } from "./pages/WorkspacePage";
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  { path: "/pricing", element: <PricingPage /> },
   // Placeholders, reachable signed in or not, until the real pages exist.
   { path: "/recovery/email", element: <ComingSoonPage title="Find your email" /> },
   { path: "/recovery/password", element: <ComingSoonPage title="Account recovery" /> },

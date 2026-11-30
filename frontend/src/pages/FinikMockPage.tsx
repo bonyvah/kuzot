@@ -58,10 +58,7 @@ export function FinikMockPage() {
           </div>
         )}
         {pay.error && <p className="page__error">{errorText(pay.error)}</p>}
-        <details>
-          <summary>Request a real Finik integration would send</summary>
-          <pre>{JSON.stringify(p.finik_request, null, 2)}</pre>
-        </details>
+        
       </div>
     </div>
   );

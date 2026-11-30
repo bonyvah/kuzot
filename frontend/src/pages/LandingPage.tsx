@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router";
 
-import { Logo } from "../components/Logo";
+import { LandingFooter, LandingHeader } from "./landing/Chrome";
 import {
   CitationIllustration,
   HistoryIllustration,
@@ -10,6 +10,7 @@ import {
   ReportIllustration,
   SearchIllustration,
 } from "./landing/Illustrations";
+import { PricingSection } from "./landing/Pricing";
 import "./LandingPage.css";
 
 
@@ -90,28 +91,15 @@ const FAQ = [
 
 /** Public home page for signed-out visitors. */
 export function LandingPage() {
+  // Links like /#pricing from other pages: the section exists only after render.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <div className="landing">
-      <header className="landing__bar">
-        <div className="landing__wrap landing__bar-inner">
-          <Link to="/" aria-label="Kuzot home">
-            <Logo />
-          </Link>
-          <nav className="landing__nav" aria-label="Sections">
-            <a href="#features">Features</a>
-            <a href="#how">How it works</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-          <div className="landing__bar-actions">
-            <Link to="/signin" className="landing__link">
-              Sign in
-            </Link>
-            <Link to="/signup" className="landing__btn">
-              Get started
-            </Link>
-          </div>
-        </div>
-      </header>
+      <LandingHeader onLanding />
 
       <main id="main">
         <section className="hero">
@@ -212,6 +200,12 @@ export function LandingPage() {
           </div>
         </section>
 
+        <section className="landing__section landing__section--tint" id="pricing" aria-labelledby="pricing-title">
+          <div className="landing__wrap">
+            <PricingSection />
+          </div>
+        </section>
+
         <section className="landing__section" id="faq" aria-labelledby="faq-title">
           <div className="landing__wrap landing__narrow">
             <Faq />
@@ -234,17 +228,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="landing__footer">
-        <div className="landing__wrap landing__footer-inner">
-          <Logo />
-          <nav aria-label="Footer">
-            <Link to="/help">Help</Link>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-          </nav>
-          <span>© {new Date().getFullYear()} Kuzot</span>
-        </div>
-      </footer>
+      <LandingFooter />
     </div>
   );
 }

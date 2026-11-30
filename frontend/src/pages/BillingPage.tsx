@@ -32,7 +32,7 @@ const RESOURCE_LABEL: Record<Resource, string> = {
 };
 
 const PROVIDER_LABEL: Record<Provider, string> = {
-  stripe: "Card (Stripe)",
+  stripe: "Card",
   finik: "Finik QR",
 };
 
