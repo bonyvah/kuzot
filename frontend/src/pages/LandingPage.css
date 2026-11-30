@@ -452,3 +452,8 @@
     transition: none;
   }
 }
+
+.landing__nav a[aria-current="page"] {
+  background: var(--primary-hover);
+  color: var(--primary);
+}
