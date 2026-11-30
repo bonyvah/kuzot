@@ -49,6 +49,7 @@ dependencies = [
     "opentelemetry-instrumentation-celery>=0.66b2",
     "opentelemetry-instrumentation-openai-v2>=2.4b0",
     "opentelemetry-util-genai<1",
+    "stripe>=12",
 ]
 
 [dependency-groups]

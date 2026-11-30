@@ -92,6 +92,11 @@ the real one within a minute or two, and nginx switches to it by itself
 
 Open `https://<DOMAIN>` and register.
 
+Card payments (Stripe, test mode) need the two `STRIPE_*` values in `.env`;
+`.env.prod.example` says where to get them. Pay with card `4242 4242 4242 4242`,
+any future date and any CVC. Finik is a mock and stays off in production unless
+`FINIK_MOCK=true`; anyone could then upgrade for free.
+
 ## Day to day
 
 ```bash

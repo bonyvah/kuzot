@@ -10,6 +10,7 @@ from app.api.v1.insights import router as insights_router
 from app.api.v1.discovery import router as discovery_router
 
 from app.api.v1.agent import router as agent_router
+from app.api.v1.billing import router as billing_router
 
 api_router = APIRouter()
 
@@ -22,3 +23,4 @@ api_router.include_router(intelligence_router)
 api_router.include_router(insights_router)
 api_router.include_router(discovery_router)
 api_router.include_router(agent_router)
+api_router.include_router(billing_router)

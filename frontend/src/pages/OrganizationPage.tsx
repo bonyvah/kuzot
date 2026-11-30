@@ -85,6 +85,9 @@ function OrganizationSettings({ org }: { org: Organization }) {
           </p>
         </div>
         <div className="page__actions">
+          <Button variant="text" onClick={() => navigate("/billing")}>
+            Plan and billing
+          </Button>
           {myRank >= RANK.admin && (
             <Button variant="text" onClick={() => setModal({ kind: "rename" })}>
               Rename

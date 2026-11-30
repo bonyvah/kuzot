@@ -2,6 +2,8 @@ import { createBrowserRouter } from "react-router";
 
 import { RedirectIfAuthed, RequireAuth } from "./auth/guards";
 import { AppShell } from "./components/AppShell";
+import { BillingPage } from "./pages/BillingPage";
+import { FinikMockPage } from "./pages/FinikMockPage";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
 import { CompetitorHistoryPage } from "./pages/CompetitorHistoryPage";
 import { CompetitorPage } from "./pages/CompetitorPage";
@@ -47,6 +49,8 @@ export const router = createBrowserRouter([
           },
           { path: "reports/:reportId", element: <ReportPage /> },
           { path: "organization", element: <OrganizationPage /> },
+          { path: "billing", element: <BillingPage /> },
+          { path: "billing/finik/:paymentId", element: <FinikMockPage /> },
           { path: "competitors/:competitorId", element: <CompetitorPage /> },
           { path: "competitors/:competitorId/pages", element: <CompetitorPagesPage /> },
           { path: "competitors/:competitorId/history", element: <CompetitorHistoryPage /> },

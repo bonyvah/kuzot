@@ -1,0 +1,164 @@
+.billing-notice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 8px 8px 8px 16px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: 12px;
+}
+
+.billing-notice > span {
+  flex: 1;
+}
+
+.billing-notice .btn {
+  color: inherit;
+}
+
+.billing-current,
+.billing-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  padding: 20px;
+  background: var(--surface-high);
+  border-radius: 16px;
+}
+
+.billing-current__plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.billing-current__name {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.billing-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.billing-usage__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+}
+
+.billing-usage__count {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.billing-usage__count--full {
+  color: var(--error);
+}
+
+.billing-usage__meter {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 6px;
+}
+
+.billing-offer__limits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.billing-offer__prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.billing-offer > .page__note,
+.billing-offer > .page__error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.billing-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+}
+
+.billing-price__amount {
+  font-size: 22px;
+}
+
+.billing-price__how {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Finik mock checkout */
+.finik {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+  background: var(--surface-high);
+  border-radius: 16px;
+}
+
+.finik__qr {
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.finik__amount {
+  font-size: 28px;
+}
+
+.finik__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.finik details {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.finik pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .billing-current,
+  .billing-offer {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,6 +2,7 @@ from typing import cast
 from uuid import UUID
 from fastapi import APIRouter, HTTPException, UploadFile, status
 
+from app.billing.service import ensure_within_limit
 from app.core.auth_dependencies import CurrentUser, require_org_role
 from app.crud.organization import organization_crud
 from app.crud.org_member import org_member_crud
@@ -193,6 +194,7 @@ async def add_org_member(
     existing = await org_member_crud.get_by_user_and_org(db, user_id=user_to_add.id, org_id=org_id)
     if existing:
         raise HTTPException(status_code=400, detail="User is already a member of this organization")
+    await ensure_within_limit(db, org_id, "members")
 
     return await org_member_crud.add_member(db, org_id=org_id, user_id=user_to_add.id, role=body.role)
 

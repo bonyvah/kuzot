@@ -37,6 +37,8 @@ x-backend: &backend
     MEDIA_BASE_URL: /media
     REFRESH_COOKIE_SECURE: "true"
     ALLOWED_ORIGINS: '["https://${DOMAIN:?set DOMAIN in .env}"]'
+    # checkout redirects and the Finik webhook URL
+    APP_URL: https://${DOMAIN}
   depends_on: &backend-deps
     postgres:
       condition: service_healthy

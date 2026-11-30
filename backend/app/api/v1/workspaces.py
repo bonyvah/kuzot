@@ -1,6 +1,7 @@
 from uuid import UUID
 from fastapi import APIRouter, HTTPException, UploadFile, status
 
+from app.billing.service import ensure_within_limit
 from app.core.auth_dependencies import CurrentUser, require_org_role
 from app.crud.workspace import workspace_crud
 from app.db.dependencies import DBSession
@@ -25,6 +26,7 @@ async def create_workspace(
     db: DBSession,
 ):
     await require_org_role(current_user, org_id, MemberRole.MEMBER, db)
+    await ensure_within_limit(db, org_id, "workspaces")
     return await workspace_crud.create(db, org_id=org_id, obj_in=body, user_id=current_user.id)
 
 
