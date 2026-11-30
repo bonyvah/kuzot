@@ -5,6 +5,14 @@ from app.models.workspace import Workspace
 from app.models.competitor import Competitor
 from app.models.monitored_url import MonitoredURL, URLType
 from app.models.scrape_job import ScrapeJob, ScrapeJobStatus, TriggeredBy
+from app.models.billing import (
+    BillingProvider,
+    Payment,
+    PaymentStatus,
+    Subscription,
+    SubscriptionStatus,
+    WebhookEvent,
+)
 
 __all__ = [
     "User",
@@ -14,4 +22,6 @@ __all__ = [
     "Competitor",
     "MonitoredURL", "URLType",
     "ScrapeJob", "ScrapeJobStatus", "TriggeredBy",
+    "BillingProvider", "Payment", "PaymentStatus",
+    "Subscription", "SubscriptionStatus", "WebhookEvent",
 ]

@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, status
 from redis.asyncio import Redis
 from sqlalchemy.exc import IntegrityError
 
+from app.billing.service import ensure_within_limit
 from app.core.auth_dependencies import CurrentUser, require_org_role
 from app.core.cache import invalidate_cache_pattern
 from app.core.exceptions import CompetitorNotFoundError, DuplicateURLError, MonitoredURLNotFoundError
@@ -44,6 +45,7 @@ async def create_competitor(
     if not workspace:
         raise HTTPException(status_code=404, detail="Workspace not found")
     await require_org_role(current_user, workspace.org_id, MemberRole.MEMBER, db)
+    await ensure_within_limit(db, workspace.org_id, "competitors")
 
     # monitored URLs are unique across all competitors
     try:

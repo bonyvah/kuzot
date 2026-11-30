@@ -67,6 +67,19 @@ class Settings(BaseSettings):
     APIFY_FACEBOOK_ACTOR: str = "apify~facebook-posts-scraper"
     APIFY_X_ACTOR: str = "apidojo~tweet-scraper"
 
+    # ── Billing ─────────────────────────────────────────────────────
+    # Where users land after checkout and where Finik sends its webhook.
+    # One origin: nginx serves the app and proxies /api on the same domain.
+    APP_URL: str = "http://localhost:5173"
+    # Stripe (test mode keys: sk_test_..., whsec_... from `stripe listen`)
+    STRIPE_SECRET_KEY: str | None = None
+    STRIPE_WEBHOOK_SECRET: str | None = None
+    # Finik runs as a mock until there is a merchant contract. The mock lets any
+    # signed-in user "pay" for free, so it is off in prod unless set to true.
+    FINIK_MOCK: bool | None = None
+    FINIK_WEBHOOK_SECRET: str = "finik-mock-webhook-secret"
+    FINIK_ACCOUNT_ID: str = "mock-account"
+
     # ── Tracing (off without an endpoint) ───────────────────────────
     OTEL_EXPORTER_OTLP_ENDPOINT: str | None = None
 
