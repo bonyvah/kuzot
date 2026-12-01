@@ -75,8 +75,8 @@ class Settings(BaseSettings):
     STRIPE_SECRET_KEY: str | None = None
     STRIPE_WEBHOOK_SECRET: str | None = None
     # Finik runs as a mock until there is a merchant contract. The mock lets any
-    # signed-in user "pay" for free, so it is off in prod unless set to true.
-    FINIK_MOCK: bool | None = None
+    # signed-in user "pay" for free; that's fine for a demo, false turns it off.
+    FINIK_MOCK: bool = True
     FINIK_WEBHOOK_SECRET: str = "finik-mock-webhook-secret"
     FINIK_ACCOUNT_ID: str = "mock-account"
 
