@@ -43,9 +43,7 @@ _TIMESTAMP_TOLERANCE_MS = 5 * 60 * 1000
 
 
 def mock_enabled() -> bool:
-    if settings.FINIK_MOCK is not None:
-        return settings.FINIK_MOCK
-    return settings.APP_ENV != "prod"
+    return settings.FINIK_MOCK
 
 
 def _sign(timestamp: str, body: bytes) -> str:

@@ -74,13 +74,13 @@ function Shell() {
           </svg>
           <span className="nav-item__label">Workspaces</span>
         </NavLink>
-        <WorkspaceTree />
         <NavLink to="/billing" className="nav-item">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path fill="currentColor" d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" />
           </svg>
           <span className="nav-item__label">Plan and billing</span>
         </NavLink>
+        <WorkspaceTree />
       </nav>
 
       <main className="shell__main">
